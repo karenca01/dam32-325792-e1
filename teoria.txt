@@ -1,0 +1,17 @@
+1. React Native es un framework para deasarrollar aplicaciones móviles, donde los datos fluyen en una dirección
+2. Es un software que se dearrrolla para ejecutarse en dispositivos moviles. Tiktok, Instagram.
+3. 
+    a) Aplicaciones Nativas: Son las que se desarrollan con un lenguaje específico de algun sistema operativo.
+    b) Aplicaciones híbridas: Las que son creadas con tecnologías web y funcionan para múltiples plataformas.
+    c) Aplicaciones web: Las web que parecieran aplicaciones móviles y no hay necesidad de instalarlas de una tienda de aplicaciones
+    *la diferencia entre ellas es que las nativas funcionan para un sistema operativo en específico, las web para todos y las hibridas son una mezcla de ambas
+4.
+    a) View: funciona como un marco/contenedor en el cual puedes agregar elementos y darles un orden
+    b) Text: para agregar texto
+    c) Image: para insertar imagenes
+    d) TextInput: campo en el cual se puede introducir texto
+5. useState es un hook que permite actualizar el estado de un componente. Sirve para guardar datos que cambian. Un ejemplo es como en el ejercicio de darle like a la foto de ig, donde el estado cambia y con eso podemos hacer que componentes hagan algo.
+6. 
+    a) Porque así se cambian los datos cuando se interactua con la app
+    b) No se reflejarían cambios, se volvería estática
+    c) Cuando guardas un post de instagram cambia el color del icono de guardado
