@@ -1,10 +1,14 @@
 import { useState } from 'react';
-import { StyleSheet, Text, TouchableOpacity, View, Image } from 'react-native';
+import { StyleSheet, Text, TouchableOpacity, View, Image, Alert, Modal, Pressable } from 'react-native';
 
+// doc modal https://reactnative.dev/docs/modal
 
 const App = () => {
   const [followers, setFollowers] = useState(41);
+  const [views, setViews] = useState(40);
+  const [isSeen, setIsSeen] = useState(false);
   const [isFollowing, setIsFollowing] = useState(false);
+  const [modalVisible, setModalVisible] = useState(false);
 
   const handleFollow = () => {
     // f para usar el ultimo valor
@@ -16,6 +20,23 @@ const App = () => {
     setIsFollowing(prev => !prev);
   };
 
+  const openModal = () => {
+    setModalVisible(true);
+    Alert.alert("Modal abierto", "Se abrió la historia");
+
+    // solo se aumenta una vez
+    // por ser el mismo "usuario"
+    if (!isSeen) {
+      setViews(v => v + 1);
+      setIsSeen(true);
+    }
+  };
+
+  const closeModal = () => {
+    setModalVisible(false);
+    Alert.alert("Modal cerrado", "Se cerró la historia");
+  };
+
   return (
     <View style={styles.container}>
       {/* Username */}
@@ -23,10 +44,38 @@ const App = () => {
 
       {/* Parte superior */}
       <View style={styles.topSection}>
-        <Image
-          source={require('./assets/images/porfilePicture.jpg')}
-          style={styles.profilePic}
-        />
+        <Modal
+          animationType="fade"
+          transparent={false}
+          visible={modalVisible}
+          onRequestClose={closeModal}
+        >
+          <View style={styles.modalContainer}>
+            <Image
+              source={require('./assets/images/post1.jpg')}
+              style={styles.fullscreenImage}
+            />
+            <Pressable
+              style={styles.closeButton}
+              onPress={closeModal}
+            >
+              <Text style={styles.closeText}>✕</Text>
+            </Pressable>
+            <Text style={styles.viewsOverlay}>{views} views</Text>
+          </View>
+        </Modal>
+        <Pressable
+          style={[
+            styles.button,
+            styles.buttonOpen,
+            { backgroundColor: isSeen ? 'gray' : '#FF2BFC' },
+          ]}
+          onPress={openModal}>
+          <Image
+            source={require('./assets/images/porfilePicture.jpg')}
+            style={styles.profilePic}
+          />
+        </Pressable>
 
         <View style={styles.rightSection}>
           <Text style={styles.name}>Karen Cervantes</Text>
@@ -175,5 +224,43 @@ const styles = StyleSheet.create({
     width: '32%',
     aspectRatio: 1,
     margin: 1
+  },
+
+  // para el modal
+  button: {
+    borderRadius: 50,
+    padding: 3,
+    elevation: 2,
+  },
+  // buttonOpen: {
+  //   backgroundColor: 'gray',
+  // },
+  modalContainer: {
+    flex: 1,
+    backgroundColor: 'black',
+  },
+  fullscreenImage: {
+    flex: 1,
+    width: '100%',
+    height: '100%',
+    resizeMode: 'cover',
+  },
+  closeButton: {
+    position: 'absolute',
+    top: 50,
+    right: 20,
+  },
+  closeText: {
+    color: 'white',
+    fontSize: 28,
+    fontWeight: 'bold',
+  },
+  viewsOverlay: {
+    position: 'absolute',
+    bottom: 40,
+    left: 20,
+    color: 'white',
+    fontSize: 16,
+    fontWeight: 'bold',
   },
 });
